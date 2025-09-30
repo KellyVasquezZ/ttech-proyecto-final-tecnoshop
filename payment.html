@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>TecnoShop</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+        <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/templatemo.css">
+        <link rel="stylesheet" href="assets/css/custom.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+        <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+
+        <script src="database/data.js"></script>
+        <script src="database/queries.js"></script>
+    </head>
+
+    <body>
+        <div id="menu"></div>
+
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-7">
+                    <div class="checkout-box">
+                        <h4>Finalizar Compra</h4>
+
+                        <div>
+                            <p>Seleccione el método de pago</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <div class="payment-option active flex-fill text-center">
+                                    <input type="radio" name="payment" checked>
+                                    <img src="https://img.icons8.com/color/48/visa.png" alt="visa" style="width:40px;">
+                                    <span>Tarjeta débito/crédito</span>
+                                </div>
+                                <div class="payment-option flex-fill text-center">
+                                    <input type="radio" name="payment">
+                                    <img src="https://img.icons8.com/color/48/paypal.png" alt="pse" style="width:40px;">
+                                    <span>PSE</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Número de tarjeta">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Titular de la tarjeta">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" placeholder="Fecha de caducidad">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" placeholder="CVV">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5>Detalles de facturación</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="Correo electrónico">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Dirección">
+                            </div>
+                            <div class="col-md-6">
+                                <select class="form-select">
+                                    <option>Pereira</option>
+                                    <option>Cali</option>
+                                    <option>Medellín</option>
+                                    <option>Bogotá</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Código postal de facturación">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-5">
+                    <div class="order-summary">
+                        <h5>Resumen del pedido</h5>
+                        <ul id="cart_products" class="list-unstyled"></ul>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total a pagar</strong> <strong>$<span id="total_label"></span></strong>
+                        </div>
+                        <button class="btn btn-success w-100">Proceder con el pago →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            shoppingCart = getShoppingCart();
+            let total_label = document.getElementById("total_label");
+            let total = 0;
+
+            let cart_products = document.getElementById("cart_products");
+            cart_products.innerHTML = "";
+            shoppingCart.forEach(element => {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center gap-2 p-2">
+                        <div class="d-flex align-items-center gap-1">
+                            <img width="50px" src="${element.image}">
+                            <p class="my-0">${element.name}</p>
+                        </div>
+                        <div>
+                            <small>$${element.price}</small>
+                        </div>
+                    </div>
+                `;
+                cart_products.appendChild(li);
+                total += element.price;
+            });
+            total_label.innerText = total.toFixed(2);
+        </script>
+
+        <div id="footer"></div>
+
+        <script src="assets/js/jquery-1.11.0.min.js"></script>
+        <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/templatemo.js"></script>
+        <script src="assets/js/custom.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                cargarFragmento("menu", "menu.html");
+                cargarFragmento("footer", "footer.html");
+            });
+        </script>
+    </body>
+</html>

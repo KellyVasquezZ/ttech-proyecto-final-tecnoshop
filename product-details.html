@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>TecnoShop</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+        <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/templatemo.css">
+        <link rel="stylesheet" href="assets/css/custom.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+        <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+
+        <script src="database/data.js"></script>
+        <script src="database/queries.js"></script>
+    </head>
+
+    <body>
+        <div id="menu"></div>
+
+        <section class="bg-light">
+            <div class="container pb-5">
+                <div class="row">
+                    <div class="col-lg-5 mt-5">
+                        <div class="card mb-3">
+                            <img class="card-img img-fluid" alt="Product image" id="product-detail">
+                        </div>
+                    </div>
+                    <div class="col-lg-7 mt-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <h1 id="product-name" class="h2"></h1>
+                                <p class="h3 py-2">$<span id="product-price"></span></p>
+                                <p id="product-rating" class="py-2"></p>
+
+                                <h6>Descripción</h6>
+                                <p id="product-description"></p>
+
+                                <form action="" method="GET">
+                                    <input type="hidden" name="product-title" value="Activewear">
+                                    <div class="row">
+                                        <div class="col-auto">
+                                            <ul class="list-inline pb-3">
+                                                <li class="list-inline-item text-right">
+                                                    Cantidad
+                                                    <input type="hidden" name="product-quanity" id="product-quanity" value="1">
+                                                </li>
+                                                <li class="list-inline-item"><span class="btn btn-success" id="btn-minus">-</span></li>
+                                                <li class="list-inline-item"><span class="badge bg-secondary" id="var-value">1</span></li>
+                                                <li class="list-inline-item"><span class="btn btn-success" id="btn-plus">+</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="row pb-3">
+                                        <div class="col d-grid">
+                                            <button id="btn-add" type="button" class="btn btn-success btn-lg">
+                                                Agregar al carrito
+                                            </button>
+                                        </div>
+                                        <div class="col d-grid">
+                                            <button type="button" class="btn btn-success btn-lg" onclick="window.history.back()">
+                                                ← Regresar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            const urlParams = new URLSearchParams(window.location.search);
+            const productCode = urlParams.get('productCode');
+            const product = getProductByCode(productCode);
+    
+            if (product) {
+                document.getElementById("product-detail").src = product.image;
+                document.getElementById("product-name").innerText = product.name;
+                document.getElementById("product-price").innerText = `${product.price.toLocaleString("es-CO")}`;
+                document.getElementById("product-description").innerText = product.description;
+                document.getElementById("product-rating").innerHTML = `
+                    ${'<i class="fa fa-star text-warning"></i>'.repeat(product.rating)}
+                    ${'<i class="fa fa-star text-secondary"></i>'.repeat(5 - product.rating)}
+                    <span class="list-inline-item text-dark ms-2">${product.rating}</span>
+                `;
+            }
+
+            document.getElementById('btn-add').addEventListener('click', function() {
+                addProduct(product, false);
+                window.history.back();
+            });
+        </script>
+
+        <div id="footer"></div>
+
+        <script src="assets/js/jquery-1.11.0.min.js"></script>
+        <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/templatemo.js"></script>
+        <script src="assets/js/custom.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                cargarFragmento("menu", "menu.html");
+                cargarFragmento("footer", "footer.html");
+            });
+        </script>
+    </body>
+</html>

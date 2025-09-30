@@ -1,4 +1,4 @@
-function cargarFragmento(idElemento, archivo) {
+function loadFragment(idElemento, archivo) {
     fetch(archivo)
         .then(respuesta => respuesta.text())
         .then(contenido => {

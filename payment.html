@@ -31,13 +31,13 @@
                             <div class="d-flex gap-3 mb-4">
                                 <div class="payment-option active flex-fill text-center">
                                     <input type="radio" name="payment" checked>
-                                    <img src="https://img.icons8.com/color/48/visa.png" alt="visa" style="width:40px;">
+                                    <img src="img/visa.png" alt="visa" style="width:40px;">
                                     <span>Tarjeta débito/crédito</span>
                                 </div>
                                 <div class="payment-option flex-fill text-center">
                                     <input type="radio" name="payment">
-                                    <img src="https://img.icons8.com/color/48/paypal.png" alt="pse" style="width:40px;">
-                                    <span>PSE</span>
+                                    <img src="img/paypal.png" alt="pse" style="width:40px;">
+                                    <span>PayPall</span>
                                 </div>
                             </div>
                             <div class="mb-3">
@@ -109,14 +109,14 @@
                             <p class="my-0">${element.name}</p>
                         </div>
                         <div>
-                            <small>$${element.price}</small>
+                            <small>$${element.price.toLocaleString("es-CO")}</small>
                         </div>
                     </div>
                 `;
                 cart_products.appendChild(li);
                 total += element.price;
             });
-            total_label.innerText = total.toFixed(2);
+            total_label.innerText = total.toLocaleString("es-CO");
         </script>
 
         <div id="footer"></div>
@@ -129,8 +129,8 @@
 
         <script>
             document.addEventListener("DOMContentLoaded", () => {
-                cargarFragmento("menu", "menu.html");
-                cargarFragmento("footer", "footer.html");
+                loadFragment("menu", "menu.html");
+                loadFragment("footer", "footer.html");
             });
         </script>
     </body>

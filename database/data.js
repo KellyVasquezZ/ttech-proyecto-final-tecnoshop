@@ -3,25 +3,25 @@ const carousel_elements = [
         title: "Tecnología de Última Generación",
         subtitle: "Lo más nuevo en dispositivos electrónicos",
         description: "En TecnoShop encuentras los productos más modernos en laptops, smartphones y gadgets que transforman tu día a día. Innovación al alcance de tus manos.",
-        image: "./../assets/img/carousel-1.webp"
+        image: "./../img/carousel-1.webp"
     },
     {
         title: "Todo en un Solo Lugar",
         subtitle: "Tu tienda de confianza en tecnología",
         description: "Desde accesorios de gaming hasta equipos de oficina, en TecnoShop tenemos todo lo que necesitas con garantía y precios competitivos.",
-        image: "./../assets/img/carousel-2.png"
+        image: "./../img/carousel-2.png"
     },
     {
         title: "Compra Fácil y Segura",
         subtitle: "La mejor experiencia de compra online",
         description: "Disfruta de envíos rápidos, múltiples métodos de pago y soporte especializado. TecnoShop hace tu experiencia tecnológica más sencilla.",
-        image: "./../assets/img/carousel-3.png"
+        image: "./../img/carousel-3.png"
     },
     {
         title: "Soporte y Garantía",
         subtitle: "Confianza en cada compra",
         description: "En TecnoShop no solo compras tecnología, también tranquilidad. Contamos con soporte especializado y garantía en todos nuestros productos.",
-        image: "./../assets/img/carousel-4.png"
+        image: "./../img/carousel-4.png"
     }
 ];
 
@@ -29,17 +29,17 @@ const category_list = [
     {
         code: "001",
         name: "Portátiles",
-        image: "./../assets/img/category-mac.webp"
+        image: "./../img/category-mac.webp"
     },
     {
         code: "002",
         name: "Celulares",
-        image: "./../assets/img/category-iphone.webp"
+        image: "./../img/category-iphone.webp"
     },
     {
         code: "003",
         name: "Accesorios",
-        image: "./../assets/img/category-others.webp"
+        image: "./../img/category-others.webp"
     }
 ];
 
@@ -50,7 +50,7 @@ const product_list = [
         name: "MacBook Air de 15 pulgadas",
         description: "Chip M4 de Apple con CPU de 10 núcleos y GPU de 10 núcleos",
         price: 4999000,
-        image: "./../assets/img/category-mac.webp",
+        image: "./../img/category-mac.webp",
         rating: 3
     },
     {
@@ -59,7 +59,7 @@ const product_list = [
         name: "MacBook Pro de 16 pulgadas M4 Max",
         description: "Apple M4 Max chip with 14‑core CPU and 32‑core GPU",
         price: 7350000,
-        image: "./../assets/img/mac-pro.webp",
+        image: "./../img/mac-pro.webp",
         rating: 5
     },
     {
@@ -68,7 +68,7 @@ const product_list = [
         name: "iMac de 24 pulgadas",
         description: "Pantalla Retina 4,5K",
         price: 6500000,
-        image: "./../assets/img/imac.webp",
+        image: "./../img/imac.webp",
         rating: 3
     },
     {
@@ -77,7 +77,7 @@ const product_list = [
         name: "Mac mini",
         description: "Chip M1",
         price: 4769000,
-        image: "./../assets/img/mac-mini.webp",
+        image: "./../img/mac-mini.webp",
         rating: 3
     },
     {
@@ -86,7 +86,7 @@ const product_list = [
         name: "iPhone 17 Pro Max",
         description: "Capacidad 1TB",
         price: 5999000,
-        image: "./../assets/img/category-iphone.webp",
+        image: "./../img/category-iphone.webp",
         rating: 4
     },
     {
@@ -95,7 +95,7 @@ const product_list = [
         name: "iPhone Air",
         description: "Capacidad 256GB",
         price: 5000000,
-        image: "./../assets/img/iphone-air.webp",
+        image: "./../img/iphone-air.webp",
         rating: 3
     },
     {
@@ -104,7 +104,7 @@ const product_list = [
         name: "iPhone 16",
         description: "Capacidad 512GB",
         price: 4200000,
-        image: "./../assets/img/iphone16.webp",
+        image: "./../img/iphone16.webp",
         rating: 5
     },
     {
@@ -113,7 +113,7 @@ const product_list = [
         name: "iPhone 15 Plus",
         description: "Capacidad 128GB",
         price: 4699000,
-        image: "./../assets/img/iphone15.webp",
+        image: "./../img/iphone15.webp",
         rating: 5
     },
     {
@@ -122,7 +122,7 @@ const product_list = [
         name: "Cable de USB-C",
         description: "Cable  USB-C 1Hora Cab262 1M 3A Nylon Reforzado Cable Carga Rapida.",
         price: 99000,
-        image: "./../assets/img/category-others.webp",
+        image: "./../img/category-others.webp",
         rating: 5
     },
     {
@@ -131,7 +131,7 @@ const product_list = [
         name: "Multipuerto Hub QDOS Powerlink USB-C",
         description: "8 en 1 - Gris",
         price: 199000,
-        image: "./../assets/img/multipuerto.webp",
+        image: "./../img/multipuerto.webp",
         rating: 4
     },
     {
@@ -140,7 +140,7 @@ const product_list = [
         name: "Base de carga QDOS",
         description: "3 en 1 - Negro",
         price: 299000,
-        image: "./../assets/img/base-carga.webp",
+        image: "./../img/base-carga.webp",
         rating: 4
     },
     {
@@ -149,7 +149,7 @@ const product_list = [
         name: "Adaptador de corriente",
         description: "USB-C de 20 W",
         price: 129000,
-        image: "./../assets/img/adaptador.webp",
+        image: "./../img/adaptador.webp",
         rating: 4
     }
 ];

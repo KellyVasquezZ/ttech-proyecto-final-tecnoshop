@@ -26,7 +26,7 @@ function showShoppingCart() {
             <div class="d-flex justify-content-between align-items-center p-2">
                 <div class="row">
                     <p class="my-0">${element.name}</p>
-                    <small>$${element.price}</small>
+                    <small>$${element.price.toLocaleString("es-CO")}</small>
                 </div>
                 <a class="btn btn-outline-danger btn-sm" onclick="removeProduct('${index}')">
                     <i class="fa fa-times"></i>
@@ -37,7 +37,7 @@ function showShoppingCart() {
         totalValue = totalValue + element.price;
     });
     let total_sale = document.getElementById("total_sale");
-    total_sale.innerText = totalValue.toFixed(2);
+    total_sale.innerText = totalValue.toLocaleString("es-CO");
 }
 
 // Obtener carrito de compras

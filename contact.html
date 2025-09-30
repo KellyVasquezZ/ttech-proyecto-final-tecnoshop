@@ -17,6 +17,7 @@
     <body>
         <div id="menu"></div>
 
+        <!-- Contáctenos - Inicio -->
         <div class="container-fluid bg-light py-5">
             <div class="col-md-6 m-auto text-center">
                 <h1 class="h1">Contáctenos</h1>
@@ -25,7 +26,9 @@
                 </p>
             </div>
         </div>
+        <!-- Contáctenos - Fin -->
 
+        <!-- Ubicación Mapa - Inicio -->
         <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1988.0810339047239!2d-75.91697035187507!3d4.741882539705814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e386fe3f1a85bb9%3A0x42c60f798db8c6df!2sSantiago%20Plaza!5e0!3m2!1ses-419!2sco!4v1758595001069!5m2!1ses-419!2sco"
             width="100%"
@@ -35,7 +38,9 @@
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
+        <!-- Ubicación Mapa - Fin -->
 
+        <!-- Formulario de Contáctenos - Inicio -->
         <div class="container py-5">
             <div class="row pb-5">
                 <form class="col-md-9 m-auto" method="post" role="form" id="contactForm">
@@ -78,6 +83,7 @@
                 form.reset();
             });
         </script>
+        <!-- Formulario de Contáctenos - Fin -->
 
         <div id="footer"></div>
 
@@ -89,8 +95,8 @@
 
         <script>
             document.addEventListener("DOMContentLoaded", () => {
-                cargarFragmento("menu", "menu.html");
-                cargarFragmento("footer", "footer.html");
+                loadFragment("menu", "menu.html");
+                loadFragment("footer", "footer.html");
             });
         </script>
     </body>

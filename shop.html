@@ -20,9 +20,11 @@
     <body>
         <div id="menu"></div>
 
+        <!-- Tienda - Inicio -->
         <div class="container py-5">
             <div class="row">
 
+                <!-- Categorías - Inicio -->
                 <div class="col-lg-3">
                     <h1 class="h2 pb-4">Categorías</h1>
                     <ul class="list-unstyled" id="category_elements">
@@ -47,7 +49,9 @@
                         category_elements.appendChild(li);
                     });
                 </script>
+                <!-- Categorías - Fin -->
 
+                <!-- Listado de Productos - Inicio -->
                 <div class="col-lg-6">
                     <div id="product_elements" class="row"></div>
 
@@ -91,7 +95,7 @@
                                                 ${'<i class="text-muted fa fa-star"></i>'.repeat(5 - product.rating)}
                                             </li>
                                         </ul>
-                                        <p class="text-center mb-0">$${product.price.toFixed(2)}</p>
+                                        <p class="text-center mb-0">$${product.price.toLocaleString("es-CO")}</p>
                                     </div>
                                 </div>
                             `;
@@ -117,6 +121,7 @@
                         </ul>
                     </div>
                 </div>
+                <!-- Listado de Productos - Fin -->
 
                 <!-- Carrito de compras - Inicio -->
                 <div class="col-md-3 p-3">
@@ -140,9 +145,10 @@
                 <script>
                     showShoppingCart();
                 </script>
-                <!-- Carrito de compras - Final -->
+                <!-- Carrito de compras - Fin -->
             </div>
         </div>
+        <!-- Tienda - Fin -->
 
         <div id="footer"></div>
 
@@ -154,8 +160,8 @@
 
         <script>
             document.addEventListener("DOMContentLoaded", () => {
-                cargarFragmento("menu", "menu.html");
-                cargarFragmento("footer", "footer.html");
+                loadFragment("menu", "menu.html");
+                loadFragment("footer", "footer.html");
             });
         </script>
     </body>
